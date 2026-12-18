@@ -28,6 +28,13 @@ export default function MotionBackground() {
       mouse.y = e.clientY;
     };
 
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches[0]) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    };
+
     const onMouseLeave = () => {
       mouse.x = -9999;
       mouse.y = -9999;
@@ -55,12 +62,18 @@ export default function MotionBackground() {
 
     window.addEventListener("resize", onResize);
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("touchstart", onTouchMove, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onMouseLeave, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     rafId = requestAnimationFrame(draw);
 
     return () => {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchstart", onTouchMove);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onMouseLeave);
       document.removeEventListener("mouseleave", onMouseLeave);
       cancelAnimationFrame(rafId);
     };
