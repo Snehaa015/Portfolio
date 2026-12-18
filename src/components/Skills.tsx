@@ -62,7 +62,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-black/10 bg-[#E6E1D8]/50 overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-black/10 overflow-hidden"
     >
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">

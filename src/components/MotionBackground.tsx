@@ -40,8 +40,8 @@ export default function MotionBackground() {
         for (let y = spacing / 2; y < height; y += spacing) {
           const dist = Math.hypot(x - mouse.x, y - mouse.y);
           const factor = Math.max(0, 1 - dist / influenceRadius);
-          const radius = 0.8 + factor * 1.1;
-          const alpha = 0.18 + factor * 0.28;
+          const radius = 0.9 + factor * 1.4;
+          const alpha = 0.2 + factor * 0.35;
 
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -70,7 +70,7 @@ export default function MotionBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[15]"
+      className="pointer-events-none fixed inset-0 z-[20]"
     />
   );
 }

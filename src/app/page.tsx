@@ -10,6 +10,7 @@ import AskAI from "@/components/AskAI";
 import CustomCursor from "@/components/CustomCursor";
 import MotionBackground from "@/components/MotionBackground";
 import BackToTop from "@/components/BackToTop";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
@@ -19,11 +20,21 @@ export default function Home() {
       <Navbar />
       <main className="relative z-10">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Credentials />
-        <Contact />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Projects />
+        </Reveal>
+        <Reveal>
+          <Credentials />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </main>
       <Footer />
       <BackToTop />

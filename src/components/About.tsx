@@ -1,31 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { Briefcase, Calendar, Code2, Database, Layers, Terminal } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
-
-const FOCUS_AREAS = [
-  {
-    icon: Layers,
-    title: "Full-Stack Architecture",
-    desc: "End-to-end web applications with React, Next.js, Node.js, and Express.js.",
-  },
-  {
-    icon: Code2,
-    title: "REST APIs & Auth",
-    desc: "Stateless JWT authentication, RBAC, payment gateways, and third-party AI APIs.",
-  },
-  {
-    icon: Database,
-    title: "Database Design",
-    desc: "Structured schemas and queries across MongoDB, MySQL, and Firebase.",
-  },
-  {
-    icon: Terminal,
-    title: "Debugging & Delivery",
-    desc: "Agile collaboration, performance optimization, Git workflows, and CI/CD.",
-  },
-];
 
 export default function About() {
   const [mouse, setMouse] = useState({ x: -300, y: -300 });
@@ -55,7 +31,7 @@ export default function About() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div
               onMouseMove={handleMouseMove}
@@ -92,42 +68,18 @@ export default function About() {
                 </p>
               </div>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-4 py-2.5 text-xs font-mono font-medium text-emerald-800">
-                <Calendar size={14} className="text-emerald-700 shrink-0" />
-                <span>Immediate Joiner • Full-Time</span>
-              </div>
-
-              <div className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-4 py-2.5 text-xs font-mono font-medium text-emerald-800">
-                <Briefcase size={14} className="text-emerald-700 shrink-0" />
-                <span>SDE • ASE • Full Stack • MERN • Frontend</span>
-              </div>
-            </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            {FOCUS_AREAS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl bg-white/70 border border-black/10 p-4 flex items-start gap-3.5 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_10px_24px_rgba(20,22,18,0.07)]"
-                >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#141612] text-[#F4F5F0]">
-                    <Icon size={17} />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#141612]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-[#141612]/70 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[260px] sm:max-w-[290px] rounded-3xl bg-white p-3 border border-black/10 shadow-[0_14px_34px_rgba(20,22,18,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(20,22,18,0.12)]">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#EFECE6]">
+                <img
+                  src="/about-photo.jpg"
+                  alt={PERSONAL_INFO.name}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

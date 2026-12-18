@@ -56,11 +56,11 @@ export default function CustomCursor() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] hidden md:block rounded-full border border-[#141612]/50 transition-[width,height,background-color] duration-200"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] hidden md:block rounded-full border border-white/80 mix-blend-difference transition-[width,height,background-color] duration-200"
         style={{
           width: hovering ? 42 : 28,
           height: hovering ? 42 : 28,
-          backgroundColor: hovering ? "rgba(20, 22, 18, 0.08)" : "transparent",
+          backgroundColor: hovering ? "rgba(255, 255, 255, 0.15)" : "transparent",
           transform: `translate3d(${ring.x - (hovering ? 21 : 14)}px, ${
             ring.y - (hovering ? 21 : 14)
           }px, 0)`,
@@ -68,7 +68,7 @@ export default function CustomCursor() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] hidden md:block h-2 w-2 rounded-full bg-[#141612]"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] hidden md:block h-2 w-2 rounded-full bg-white mix-blend-difference"
         style={{
           transform: `translate3d(${pos.x - 4}px, ${pos.y - 4}px, 0)`,
         }}

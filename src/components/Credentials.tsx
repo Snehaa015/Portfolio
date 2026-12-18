@@ -7,7 +7,7 @@ export default function Credentials() {
       {/* Experience & Leadership Section */}
       <section
         id="experience"
-        className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-black/10 bg-[#E6E1D8]/50"
+        className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-black/10"
       >
         <div className="mx-auto max-w-5xl">
           <div className="mb-12">
@@ -104,7 +104,7 @@ export default function Credentials() {
       {/* Certifications Section */}
       <section
         id="credentials"
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/10 bg-[#E6E1D8]/50"
+        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/10"
       >
         <div className="mx-auto max-w-5xl">
           <div className="mb-10">

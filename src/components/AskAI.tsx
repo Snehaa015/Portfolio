@@ -129,7 +129,7 @@ export default function AskAI() {
           <span>Ask AI</span>
         </button>
       ) : (
-        <div className="w-[330px] sm:w-[370px] rounded-3xl bg-[#F4F5F0] border border-black/15 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+        <div className="w-[calc(100vw-2.5rem)] sm:w-[370px] rounded-3xl bg-[#F4F5F0] border border-black/15 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
           <div className="bg-[#141612] text-[#F4F5F0] px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageSquare size={15} />

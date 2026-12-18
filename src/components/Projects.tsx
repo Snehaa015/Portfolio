@@ -18,7 +18,8 @@ export default function Projects() {
       : PROJECTS.filter((p) => p.category.includes(filter));
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    setCursor({ x: e.clientX, y: e.clientY });
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
   return (
@@ -64,6 +65,27 @@ export default function Projects() {
           onMouseLeave={() => setHovered(null)}
           className="relative divide-y divide-black/10 border-y border-black/10"
         >
+          {/* Floating Cursor-Following Preview Card (Desktop) */}
+          {hovered && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 z-40 hidden lg:block w-80 h-52 rounded-2xl overflow-hidden border border-black/15 bg-white shadow-2xl transition-opacity duration-150"
+              style={{
+                transform: `translate3d(${cursor.x - 160}px, ${cursor.y - 104}px, 0)`,
+              }}
+            >
+              <img
+                src={hovered.image}
+                alt={hovered.title}
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-black/15 flex items-center justify-center">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/25 text-white text-xs font-semibold shadow-lg">
+                  View
+                </span>
+              </div>
+            </div>
+          )}
           {filteredProjects.map((project, index) => (
             <div
               key={project.id}
@@ -76,7 +98,7 @@ export default function Projects() {
               }}
               className="group cursor-pointer py-5 sm:py-6 px-2 sm:px-4 grid grid-cols-12 items-center gap-3 transition-all duration-300 hover:bg-white/75 hover:translate-x-1.5 hover:shadow-sm rounded-xl"
             >
-              <div className="col-span-12 sm:col-span-5">
+              <div className="col-span-9 sm:col-span-5">
                 <h3 className="text-base sm:text-lg font-semibold text-[#141612] group-hover:translate-x-1 transition-transform">
                   {project.title}
                 </h3>
@@ -91,8 +113,8 @@ export default function Projects() {
                 {project.techStack.slice(0, 4).join(" • ")}
               </span>
 
-              <div className="col-span-12 sm:col-span-3 md:col-span-2 flex items-center justify-end gap-3">
-                <span className="font-mono text-[11px] text-[#141612]/55">
+              <div className="col-span-3 sm:col-span-3 md:col-span-2 flex items-center justify-end gap-2 sm:gap-3">
+                <span className="hidden sm:inline font-mono text-[11px] text-[#141612]/55">
                   {project.duration.split(" ").pop()}
                 </span>
                 <a
@@ -101,37 +123,15 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`Open ${project.title} live demo`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/15 bg-white text-[#141612] hover:bg-[#141612] hover:text-white transition-colors"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-white text-[#141612] hover:bg-[#141612] hover:text-white active:scale-95 transition-all"
                 >
-                  <ArrowUpRight size={14} />
+                  <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Floating Cursor-Following Preview Card (Desktop) */}
-      {hovered && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-0 left-0 z-40 hidden lg:block w-72 h-44 rounded-2xl overflow-hidden border border-black/15 bg-[#141612] shadow-2xl transition-opacity duration-150"
-          style={{
-            transform: `translate3d(${cursor.x + 20}px, ${cursor.y - 90}px, 0)`,
-          }}
-        >
-          <img
-            src={hovered.image}
-            alt={hovered.title}
-            className="h-full w-full object-cover object-top"
-          />
-          <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#141612]/90 text-[#F4F5F0] text-xs font-semibold shadow-lg">
-              View
-            </span>
-          </div>
-        </div>
-      )}
 
       {/* Detailed Project Modal */}
       {selected && (
